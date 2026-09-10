@@ -1,0 +1,34 @@
+{
+  "name": "dcvm-smoke-workspace",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node@sha256:76929cc61f89ebd455ee5d7dfa38074b9e5432b93f0c64f35497986d80a9f170",
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "updateRemoteUserUID": false,
+  "customizations": {
+    "dap": {
+      "postCacheBuild": [
+        {
+          "command": "scripts/post-cache-build.sh",
+          "description": "Create the deterministic template marker",
+          "continueOnError": false
+        }
+      ],
+      "postSessionStart": [
+        {
+          "command": "scripts/post-session-start.sh",
+          "description": "Record each DAP session start on the durable filesystem",
+          "continueOnError": false
+        }
+      ],
+      "services": [
+        {
+          "name": "continuity-probe",
+          "command": "node scripts/continuity-server.mjs",
+          "port": 3000,
+          "tunnel": true,
+          "required": true
+        }
+      ]
+    }
+  }
+}
