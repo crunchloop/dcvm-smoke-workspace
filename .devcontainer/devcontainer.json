@@ -1,8 +1,13 @@
 {
   "name": "dcvm-smoke-workspace",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node@sha256:76929cc61f89ebd455ee5d7dfa38074b9e5432b93f0c64f35497986d80a9f170",
-  "remoteUser": "vscode",
-  "containerUser": "vscode",
+  "image": "python@sha256:ed86c82274b3c69b52fb5820f358f0bd7df0b603332063cb5c6e32bd220c3e6e",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "os-provided"
+    }
+  },
+  "remoteUser": "root",
+  "containerUser": "root",
   "updateRemoteUserUID": false,
   "customizations": {
     "dap": {
@@ -23,7 +28,7 @@
       "services": [
         {
           "name": "continuity-probe",
-          "command": "node scripts/continuity-server.mjs",
+          "command": "python scripts/continuity_server.py",
           "port": 3000,
           "tunnel": true,
           "required": true

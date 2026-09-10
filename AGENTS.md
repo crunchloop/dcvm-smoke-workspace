@@ -8,5 +8,5 @@ dependency-free and preserve the meanings of these two state classes:
   successful memory restore.
 
 Do not add package installation or a Compose stack merely to implement a probe.
-The pinned devcontainer image already supplies Node.js, Git, curl, and the
-standard `vscode` user.
+The pinned devcontainer image supplies Python; the standard Git feature adds
+Git. DAP supplies its own runtime and agent binaries.

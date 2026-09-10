@@ -8,7 +8,7 @@ mkdir -p "$state_dir"
 temporary="$state_dir/template-seed.tmp.$$"
 {
   printf 'format=dcvm-smoke-template/1\n'
-  printf 'node=%s\n' "$(node --version)"
+  printf 'python=%s\n' "$(python --version 2>&1)"
   printf 'git=%s\n' "$(git --version)"
 } >"$temporary"
 mv "$temporary" "$state_dir/template-seed"

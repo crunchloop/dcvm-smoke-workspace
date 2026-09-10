@@ -1,9 +1,10 @@
 # DCVM smoke workspace
 
 This private repository is the small, stable fixture for exercising DAP on
-DCVM. It intentionally avoids Docker Compose, package installation, builds,
-databases, and external runtime dependencies. The devcontainer is one pinned
-multi-architecture image, while DAP supplies its own runtime and Claude binary.
+DCVM. It intentionally avoids Docker Compose, project package installation,
+builds, databases, and external runtime dependencies. The devcontainer uses a
+44 MB compressed, pinned multi-architecture Python base plus the standard Git
+feature, while DAP supplies its own runtime and Claude binary.
 
 The fixture separates the signals we care about:
 
@@ -24,7 +25,7 @@ Start the declared `continuity-probe` service with DAP's `start_system` tool, or
 run it directly:
 
 ```sh
-node scripts/continuity-server.mjs
+python scripts/continuity_server.py
 ```
 
 In another terminal, inspect the process and durable state:

@@ -12,8 +12,7 @@ usage() {
 
 case "${1:-}" in
   status)
-    curl --fail --silent --show-error http://127.0.0.1:3000/state
-    printf '\n'
+    python -c 'from urllib.request import urlopen; print(urlopen("http://127.0.0.1:3000/state", timeout=2).read().decode(), end="")'
     ;;
   read)
     if [[ -f "$marker" ]]; then
