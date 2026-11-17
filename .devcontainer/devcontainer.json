@@ -9,9 +9,6 @@
   "remoteUser": "root",
   "containerUser": "root",
   "updateRemoteUserUID": false,
-  "containerEnv": {
-    "DAP_DEVCONTAINER_SOURCE": "devcontainer.dap.json"
-  },
   "customizations": {
     "dap": {
       "postCacheBuild": [
