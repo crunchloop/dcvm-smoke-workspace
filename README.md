@@ -32,6 +32,7 @@ only when the continuity server starts; it is deliberately never persisted.
 
 ```text
 .devcontainer/devcontainer.json  Pinned image and DAP lifecycle declarations
+.devcontainer/devcontainer.dap.json  Identical copy that DAP uses in place of devcontainer.json
 scripts/continuity_server.py     HTTP process/filesystem continuity probe
 scripts/dcvm-probe.sh            Operator-friendly probe commands
 scripts/post-cache-build.sh      Creates the deterministic template marker
@@ -101,7 +102,8 @@ a failed or different recovery tier rather than editing the probe to match it.
 
 Use an ordinary source-only commit to measure checkout repair or repository
 updates. Change `.devcontainer/devcontainer.json` only when deliberately testing
-a new template identity.
+a new template identity. DAP builds from `.devcontainer/devcontainer.dap.json`
+as a whole file, so keep it identical to `devcontainer.json`.
 
 The base image is pinned by OCI digest and the Git feature is pinned to an exact
 version. An unchanged commit therefore cannot silently acquire a different
