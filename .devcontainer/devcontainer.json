@@ -9,6 +9,7 @@
   "remoteUser": "root",
   "containerUser": "root",
   "updateRemoteUserUID": false,
+  "privileged": true,
   "customizations": {
     "dap": {
       "postCacheBuild": [
@@ -27,8 +28,8 @@
       ],
       "services": [
         {
-          "name": "continuity-probe",
-          "command": "python scripts/continuity_server.py",
+          "name": "lab-fill",
+          "command": "python scripts/lab_fill.py",
           "port": 3000,
           "tunnel": true,
           "required": true
